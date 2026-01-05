@@ -150,6 +150,7 @@ class Data {
 ```
 
 **When to use:** Clone objects, create backup copies
+If you do shallow copy then changes in one object would also affect another since both point to same reference. If this behaviour is not intended we use deep copy instead.
 
 ---
 
@@ -353,6 +354,59 @@ class BankAccount {
 
 ---
 
+## ❌ Constructors cannot be static  
+**Reason:**  
+Static things belong to the **class**, but constructors belong to the **object**.  
+A constructor runs **only when an object is created**, so it cannot be static.
+
+**Example idea (not code):**  
+`new Car()` → constructor runs for that **Car object**, not for the whole class.
+
+---
+
+## ❌ Constructors cannot be final  
+**Reason:**  
+`final` means something **cannot be overridden or inherited**.  
+But constructors are **not inherited anyway**, so `final` has no meaning here.
+
+So Java simply does not allow it.
+
+---
+
+## ❌ Constructors cannot be abstract  
+**Reason:**  
+`abstract` means **no implementation — must be overridden**.  
+But constructors **must run and must have code** to initialize an object.
+
+So they must be **fully implemented**, not abstract.
+
+---
+
+## ❌ Constructors cannot have a return type (not even void)  
+**Reason:**  
+A constructor’s job is only to **create an object and set its values**.  
+It does **not return anything**, not even `void`.
+
+If you add a return type, it becomes a **normal method**, not a constructor.
+
+---
+
+## ❌ Constructors are not inherited  
+**Reason:**  
+When a child class extends a parent class, it does **not** inherit the parent’s constructors.
+
+But…
+
+### ✅ The child can still call the parent constructor using `super()`
+
+This ensures:
+
+- The **parent part** of the object is created first  
+- Then the **child part** is created  
+
+So object creation happens in the correct order.
+
+
 ## Common Mistakes
 
 ### ❌ Mistake 1: Creating only parameterized constructor
@@ -538,15 +592,3 @@ class OrderService {
 - Can be overloaded for flexibility
 - Private constructors for Singleton pattern
 - Always validate inputs to keep objects valid
-
----
-
-## Related Topics
-- [Inheritance and super()](../oop/inheritance.md)
-- [Design Patterns: Singleton](../design-patterns/singleton.md)
-- [Shallow vs Deep Copy](../concepts/copying.md)
-
----
-
-*Last updated: [Date]*  
-*Part of: Java Core Concepts*
